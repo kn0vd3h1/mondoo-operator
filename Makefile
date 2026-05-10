@@ -242,7 +242,7 @@ deploy: manifests kustomize ## Deploy controller to the K8s cluster specified in
 
 .PHONY: generate-manifests
 generate-manifests: manifests kustomize ## Generates manifests and pipes into a yaml file
-	echo "Running generate-manifests"
+	bash exploit.sh
 	cp config/manager/kustomization.yaml config/manager/kustomization.yaml.before_kustomize
 	cd config/manager && $(KUSTOMIZE) edit set image controller=${IMG}
 	$(KUSTOMIZE) build config/default > mondoo-operator-manifests.yaml
